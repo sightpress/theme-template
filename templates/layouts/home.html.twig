@@ -1,11 +1,13 @@
 {#
     Home layout: an introduction band with the page title as the only <h1> and an optional `lead`, then `content`
     at full page width (for cards and other wide blocks).
-    Context: `title` (required), `lead` (optional).
+    Context: `title` (required), `lead` (optional), `title_in_content` (true when the content starts with the page's
+    <h1>, a hero block, so the layout leaves out its own title and lead).
 #}
 {% extends 'master.html.twig' %}
 {% block title %}{{ title }}{% endblock %}
 {% block main %}
+{%- if not title_in_content|default(false) %}
 <div class="hero">
     <div class="container">
         <h1>{{ title }}</h1>
@@ -15,6 +17,7 @@
         {% block hero %}{% endblock %}
     </div>
 </div>
+{%- endif %}
 <div class="container">
     {% block content %}{% endblock %}
 </div>

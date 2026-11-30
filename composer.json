@@ -19,7 +19,7 @@
   },
   "require": {
     "php": ">=8.5",
-    "sightpress/theme-interface": "^0.2 || ^0.3"
+    "sightpress/theme-interface": "^0.2 || ^0.3 || ^0.4"
   },
   "require-dev": {
     "friendsofphp/php-cs-fixer": "^3",
@@ -30,7 +30,7 @@
     "phpstan/phpstan-strict-rules": "^2",
     "phpunit/phpunit": "^13",
     "rector/rector": "^2",
-    "sightpress/core": "^0.4@dev || ^0.5@dev"
+    "sightpress/core": "^0.4@dev || ^0.5@dev || ^0.6@dev"
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
