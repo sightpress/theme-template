@@ -10,7 +10,8 @@
     Context (all optional): `site_name`, `branding_logo` ({url, alt, width, height}: an uploaded logo shown instead
     of the name), `locale`, `main_menu` and `footer_menu` (lists of {label, url, current,
     children}; up to three levels), `breadcrumbs` (list of {label, url}, the last one the current page; a null label is the home page, "Home"),
-    `languages` (the page in each published language: {code, name, url, current}, for the language switcher),
+    `languages` (the page in each published language: {code, name, url, current}, for the language switcher; always
+    empty on a site with one language, where `site.multilingual` is false and no switcher may show),
     `home_url` (the home page in the page's language), `search_action` (where the header's search form searches, while
     site search is on), `messages` (list of texts), `form` (its errors put "Error: " in front of the <title>), `document_title` (the
     whole <title>, set by the SEO module; otherwise the page's title and the site name).
