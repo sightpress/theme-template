@@ -10,4 +10,4 @@ permissions:
 
 jobs:
   preview:
-    uses: sightpress/theme-interface/.github/workflows/theme-preview.yml@0.2.1
+    uses: sightpress/theme-interface/.github/workflows/theme-preview.yml@0.3.0
