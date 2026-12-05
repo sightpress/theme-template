@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0](https://github.com/sightpress/theme-template/compare/0.1.3...0.2.0) (2026-12-03)
+
+
+### Features
+
+* accept theme-interface 0.4, and leave the title to a hero block (TI-0.4) ([#10](https://github.com/sightpress/theme-template/issues/10)) ([442bf88](https://github.com/sightpress/theme-template/commit/442bf88671763ab691fc6692ce039e85d103c1e4))
+* show the page's date with format_date, and no language switcher on a site with one language (I-9, I-10) ([#13](https://github.com/sightpress/theme-template/issues/13)) ([76dc8bb](https://github.com/sightpress/theme-template/commit/76dc8bb58c01ae60b941fbbfd66f8bfb88805e8e))
+
+
+### Documentation
+
+* how a theme's own translations are laid out (I-8) ([#12](https://github.com/sightpress/theme-template/issues/12)) ([11abef5](https://github.com/sightpress/theme-template/commit/11abef5c8d51ac2f8c8557438c43490cae92a348))
+
 ## [0.1.3](https://github.com/sightpress/theme-template/compare/0.1.2...0.1.3) (2026-11-26)
 
 
