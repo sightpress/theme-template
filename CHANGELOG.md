@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/sightpress/theme-template/compare/0.2.0...0.2.1) (2026-12-05)
+
+
+### Bug fixes
+
+* the preview test accepts the title and download link as hero blocks, as core 0.6 renders them ([#15](https://github.com/sightpress/theme-template/issues/15)) ([8a7561d](https://github.com/sightpress/theme-template/commit/8a7561d0ac9e432b540bd14596525889d4e58747))
+
 ## [0.2.0](https://github.com/sightpress/theme-template/compare/0.1.3...0.2.0) (2026-12-03)
 
 
