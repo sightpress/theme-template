@@ -33,8 +33,8 @@ final class PreviewTest extends TestCase
         }
 
         $name = htmlspecialchars(new MyTheme()->manifest()->name, ENT_QUOTES | ENT_HTML5);
-        self::assertStringContainsString('<h1>' . $name . '</h1>', $files['/']);
-        self::assertStringContainsString('aria-label="Download ' . $name . '"', $files['/']);
+        self::assertMatchesRegularExpression('#<h1( class="block-hero__heading")?>' . preg_quote($name, '#') . '</h1>#', $files['/'], 'the title, in a hero block from core 0.6 on');
+        self::assertMatchesRegularExpression('#aria-label="Download ' . preg_quote($name, '#') . '"|>Download ' . preg_quote($name, '#') . '</a>#', $files['/'], 'the download link, a hero button from core 0.6 on');
         self::assertArrayHasKey('/assets/css/site.css', $files);
     }
 }
