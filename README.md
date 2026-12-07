@@ -102,6 +102,21 @@ when a theme is installed. SightPress does the rest:
   Preload nothing else: getting the page's main picture early is SightPress's job.
 - Compression (gzip or Brotli) is the web server's job; the skeleton's nginx does it.
 
+### Check it with Lighthouse
+
+Every pull request runs Lighthouse on the preview page (`.github/workflows/lighthouse.yml`): three times on a phone
+and three on a desktop setting, and the middle run must score at least 95 for performance, 100 for accessibility and
+SEO and 95 for best practices, show the main content within 2.5 s, move the layout less than 0.1 and block the page
+for under 200 ms. To run it yourself, with Node.js installed:
+
+```sh
+vendor/bin/sightpress-theme theme:preview . --out=build/theme-preview
+npm install --no-save playwright@1 lighthouse@13 && npx playwright install chromium
+node tools/lighthouse.mjs build/theme-preview
+```
+
+The reports are in `build/lighthouse/` (open the `.html` ones in a browser).
+
 ### Optional: Vite
 
 If you want a build step for yourself (to bundle several scripts, or minify), Vite works, and stays a tool of yours:

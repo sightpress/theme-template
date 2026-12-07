@@ -1,0 +1,61 @@
+# Lighthouse on the theme's preview page (core H-2.7): builds the static preview with core's theme tools and runs
+# tools/lighthouse.mjs on it, three times on Lighthouse's mobile and desktop settings. The median run must score at
+# least 95 for performance, 100 for accessibility and SEO and 95 for best practices, with LCP under 2.5 s, CLS under
+# 0.1 and Total Blocking Time under 200 ms. The reports are uploaded as the `lighthouse` artifact.
+name: Lighthouse
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lighthouse:
+    name: Lighthouse on the preview page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+          extensions: gd, intl, sodium, exif, fileinfo, pdo_sqlite
+          ini-values: date.timezone=UTC, memory_limit=512M
+          tools: composer:v2
+
+      - name: Install the theme with core as a dev dependency
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Build the preview page
+        run: vendor/bin/sightpress-theme theme:preview . --out=build/theme-preview
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Install Lighthouse and Chromium (tooling only, never part of the theme)
+        run: |
+          npm install --no-save --no-audit --no-fund --no-package-lock playwright@1 lighthouse@13
+          npx playwright install --with-deps chromium
+
+      - name: Run Lighthouse on the preview page
+        run: node tools/lighthouse.mjs build/theme-preview build/lighthouse
+
+      - name: Upload the Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse
+          path: build/lighthouse/
+          if-no-files-found: ignore
+          retention-days: 30
