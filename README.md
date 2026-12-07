@@ -81,6 +81,71 @@ bin/sightpress site:theme:apply <site> acme-harbour
   `<search>` landmark.
 - Bundle your fonts and icons. A theme loads nothing from other sites.
 
+## Fast pages without a build step
+
+A theme is plain CSS, JavaScript and Twig: what is in `assets/` is what visitors get, and nothing needs to be built
+when a theme is installed. SightPress does the rest:
+
+- Link every file with `asset()`, for example `{{ asset('css/site.css') }}`. The address gets a version (`?v=…`)
+  that changes with every update of SightPress, your theme or the site's colours, so browsers keep the file for a year
+  and still get a new one at once after an update. Never write a fixed `/assets/…` address, and don't put hashes in
+  file names.
+- Every `<script src>` needs `defer` or `type="module"`, so it never holds up the first paint. `theme:validate`
+  refuses a template with a script that would (from SightPress 0.7).
+- Fonts: bundle `woff2` files in `assets/fonts/`, use `font-display: swap`, and preload only the one or two files the
+  first screen uses, in the shell's `head` block:
+
+  ```twig
+  {% block head %}<link rel="preload" href="{{ asset('fonts/body.woff2') }}" as="font" type="font/woff2" crossorigin>{% endblock %}
+  ```
+
+  Preload nothing else: getting the page's main picture early is SightPress's job.
+- Compression (gzip or Brotli) is the web server's job; the skeleton's nginx does it.
+
+### Optional: Vite
+
+If you want a build step for yourself (to bundle several scripts, or minify), Vite works, and stays a tool of yours:
+commit what it builds into `assets/`, so people who install your theme never run it, and SightPress never needs
+Node.js. Keep the sources in a folder of their own, for example `assets-src/`:
+
+```sh
+npm install --save-dev vite
+```
+
+`vite.config.js`:
+
+```js
+import { defineConfig } from 'vite';
+
+// Builds assets-src/ into assets/, with the same file names: SightPress adds the version to every address (?v=),
+// so no hashes in names and no manifest.
+export default defineConfig({
+  publicDir: false,
+  build: {
+    outDir: 'assets',
+    emptyOutDir: false,
+    assetsDir: '',
+    rollupOptions: {
+      input: {
+        site: 'assets-src/js/site.js',
+        styles: 'assets-src/css/site.css',
+      },
+      output: {
+        entryFileNames: 'js/[name].js',
+        chunkFileNames: 'js/[name].js',
+        assetFileNames: (asset) => (asset.names?.[0]?.endsWith('.css') ? 'css/site.css' : '[ext]/[name][extname]'),
+      },
+    },
+  },
+});
+```
+
+Run `npx vite build` (or `npx vite build --watch` while you work) and commit `assets/`. If your scripts import each
+other, Vite splits them into modules: load the entry with `type="module"` instead of `defer`. Add
+`/assets-src export-ignore`, `/package.json export-ignore`, `/package-lock.json export-ignore` and
+`/vite.config.js export-ignore` to `.gitattributes`, so your theme's package ships only the built files. Vite's own
+dev server isn't needed: preview with `composer preview`, or in a SightPress project.
+
 ## Licence
 
 GNU General Public License v3.0 or later. See [LICENSE](LICENSE). You may license your own theme as you wish if it
