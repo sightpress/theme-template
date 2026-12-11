@@ -16,7 +16,7 @@ import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 import { computeMedianRun } from 'lighthouse/core/lib/median-run.js';
 import { createServer } from 'node:http';
 import { gzipSync } from 'node:zlib';
-import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 
 const folder = resolve(process.argv[2] ?? 'build/theme-preview');
@@ -36,10 +36,17 @@ const server = createServer((request, response) => {
   const path = normalize(decodeURIComponent(new URL(request.url ?? '/', 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
   let file = join(folder, path);
   try {
-    if (statSync(file).isDirectory()) {
+    // Read straight away rather than checking first, so the file can't change in between; a folder gives its index.
+    let body;
+    try {
+      body = readFileSync(file);
+    } catch (error) {
+      if (error.code !== 'EISDIR') {
+        throw error;
+      }
       file = join(file, 'index.html');
+      body = readFileSync(file);
     }
-    let body = readFileSync(file);
     const type = TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream';
     const headers = { 'Content-Type': type, 'Cache-Control': 'no-cache' };
     if (/^(text\/|application\/json|image\/svg)/.test(type) && /\bgzip\b/.test(request.headers['accept-encoding'] ?? '')) {
