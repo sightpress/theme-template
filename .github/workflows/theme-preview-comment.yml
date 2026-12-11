@@ -14,4 +14,4 @@ permissions:
 
 jobs:
   comment:
-    uses: sightpress/theme-interface/.github/workflows/theme-preview-comment.yml@70cf255facec3861052b558c2bc86e0028f72be3 # 0.2.1
+    uses: sightpress/theme-interface/.github/workflows/theme-preview-comment.yml@c2cf3a596cb497e4a9f7b277bbfbe0aa2105b379 # 0.4.1
