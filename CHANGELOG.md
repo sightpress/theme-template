@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.3.0](https://github.com/sightpress/theme-template/compare/0.2.1...0.3.0) (2026-12-12)
+
+
+### Features
+
+* write the logo with core's image_attributes() (H-2.6) ([#19](https://github.com/sightpress/theme-template/issues/19)) ([8a7e76b](https://github.com/sightpress/theme-template/commit/8a7e76b946698eae1d3f9c2f756aa2a19376807f))
+
+
+### Bug fixes
+
+* keep the header still while the menu script loads (H-2.6) ([#18](https://github.com/sightpress/theme-template/issues/18)) ([aaa6a49](https://github.com/sightpress/theme-template/commit/aaa6a497febd152e7aed4772c2b3d06606d05678))
+
+
+### Documentation
+
+* fast pages without a build step, optional Vite (H-2.8) ([#17](https://github.com/sightpress/theme-template/issues/17)) ([37bc107](https://github.com/sightpress/theme-template/commit/37bc1073202c93c32990b4ce92e7b2c571e65e79))
+
 ## [0.2.1](https://github.com/sightpress/theme-template/compare/0.2.0...0.2.1) (2026-12-05)
 
 
