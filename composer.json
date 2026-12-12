@@ -31,7 +31,7 @@
     "phpunit/phpunit": "^13",
     "rector/rector": "^2",
     "roave/security-advisories": "dev-latest",
-    "sightpress/core": "^0.4@dev || ^0.5@dev || ^0.6@dev",
+    "sightpress/core": "^0.4@dev || ^0.5@dev || ^0.6@dev || ^0.7@dev",
     "vimeo/psalm": "^7.30"
   },
   "minimum-stability": "dev",
