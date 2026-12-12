@@ -80,6 +80,12 @@ bin/sightpress site:theme:apply <site> acme-harbour
 - The shell must include `{% include '@seo/head.html.twig' %}` in `<head>`, and the `search-form` partial must stay a
   `<search>` landmark.
 - Bundle your fonts and icons. A theme loads nothing from other sites.
+- Write every picture with core's `image_attributes()` Twig function, for example
+  `<img {{ image_attributes(branding_logo, {loading: 'eager'}) }}>`. It gives the picture its width and height, so
+  nothing moves while it loads, its smaller copies with `srcset` and `sizes` when it has them, and says when it loads:
+  `lazy` (the default) for pictures further down, `eager` for a logo or another picture near the top, `priority` only
+  for the page's main picture. Content blocks already do this for their own pictures. It needs SightPress core 0.7 or
+  later.
 
 ## Fast pages without a build step
 
